@@ -203,7 +203,7 @@ def main() -> None:
             print("  no ballot left on chain: nothing to check\n")
             failed.append(proposal_id)
             continue
-        # ProjectKey::ProposalTallies(project_key, id) in contracts/tansu/src/types.rs:
+        # ProjectKey::ProposalTallies(project_key, id) in Econ-build/Econ-build-tansu/src/types.rs:
         # this read follows the contract's storage layout.
         entry = server.get_contract_data(
             contract_id,

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Fast e2e against a custom-built Tansu that exposes per-project
+# Fast e2e against a custom-built Econ-build-tansu that exposes per-project
 # `min_voting_period` AND `execute_delay` on `register(...)`. Lets us exercise
 # the same flow as e2e-real-tansu-testnet.sh in ~2 minutes instead of 48+ hours
-# (stock Tansu has 24h MIN_VOTING_PERIOD + 24h TIMELOCK_DELAY).
+# (stock Econ-build-tansu has 24h MIN_VOTING_PERIOD + 24h TIMELOCK_DELAY).
 #
-# Custom Tansu (testnet): CDK7JBIIP6E75HOYLGRGWAHQLT6JUNUXQ7GNOYS3NAP26GISUXJ26UON
+# Custom Econ-build-tansu (testnet): CDK7JBIIP6E75HOYLGRGWAHQLT6JUNUXQ7GNOYS3NAP26GISUXJ26UON
 #   https://stellar.expert/explorer/testnet/contract/CDK7JBIIP6E75HOYLGRGWAHQLT6JUNUXQ7GNOYS3NAP26GISUXJ26UON
 #
 # Flow (single phase, single `manager.trigger` tx for the publish):
-#   1.  Register a fresh Tansu project with min_voting_period=$MIN_VOTING_PERIOD seconds
-#   2.  Add maintainer + voter as Tansu members
+#   1.  Register a fresh Econ-build-tansu project with min_voting_period=$MIN_VOTING_PERIOD seconds
+#   2.  Add maintainer + voter as Econ-build-tansu members
 #   3.  Upload registry.wasm (payload), deploy registry, deploy manager, set_manager
 #   4.  Create proposal whose outcome is `registry.publish_hash(...)`
 #       targeting the registry directly.
@@ -19,17 +19,17 @@
 #       proposal under its configured `(project_key, proposal_id)`, takes the
 #       single approved-branch outcome, and pre-authorizes that exact
 #       sub-call via `env.authorize_as_current_contract`. It then calls
-#       `Tansu.execute(maintainer, project_key, proposal_id, _, _)` which
+#       `Econ-build-tansu.execute(maintainer, project_key, proposal_id, _, _)` which
 #       tallies votes, flips the proposal to Approved, and auto-invokes the
 #       outcome — the pre-authorization satisfies the registry's
 #       `manager.require_auth()` so publish_hash runs in the same tx.
 #   8.  Assert registry.fetch_hash returns the wasm hash we uploaded
-#   9.  Replay guard via second manager.trigger (Tansu rejects ProposalActive
+#   9.  Replay guard via second manager.trigger (Econ-build-tansu rejects ProposalActive
 #       on the already-executed proposal, which trigger propagates)
 #
 # Env (all optional):
 #   NETWORK              Stellar network alias (default: testnet)
-#   TANSU_ID             Tansu contract id (default: custom-built testnet Tansu above)
+#   TANSU_ID             Econ-build-tansu contract id (default: custom-built testnet Econ-build-tansu above)
 #   MIN_VOTING_PERIOD    Seconds. Default 60. Must be ≥ ~30s to leave room for tx propagation.
 
 set -euo pipefail
@@ -41,8 +41,8 @@ WASM_DIR="$REPO_ROOT/target/stellar/local"
 NETWORK="${NETWORK:-testnet}"
 TANSU_ID="${TANSU_ID:-CDK7JBIIP6E75HOYLGRGWAHQLT6JUNUXQ7GNOYS3NAP26GISUXJ26UON}"
 MIN_VOTING_PERIOD="${MIN_VOTING_PERIOD:-60}"
-# Seconds between voting_ends_at and when Tansu.execute is callable. The custom
-# Tansu rejects 0 (InvalidVotingPeriod / #212) — any positive value is fine.
+# Seconds between voting_ends_at and when Econ-build-tansu.execute is callable. The custom
+# Econ-build-tansu rejects 0 (InvalidVotingPeriod / #212) — any positive value is fine.
 EXECUTE_DELAY="${EXECUTE_DELAY:-60}"
 PAYLOAD_VERSION="${PAYLOAD_VERSION:-0.1.0}"
 RUN_ID="${RUN_ID:-$(date +%s)}"
@@ -77,14 +77,14 @@ ensure_account "$VOTER_ID"
 MAINTAINER_ADDR=$(stellar keys address "$MAINTAINER_ID")
 VOTER_ADDR=$(stellar keys address "$VOTER_ID")
 
-# Tansu name validation (SorobanDomain): ≤15 chars, lowercase [a-z] only — no
+# Econ-build-tansu name validation (SorobanDomain): ≤15 chars, lowercase [a-z] only — no
 # digits or hyphens. Readable prefix + a random lowercase tag for uniqueness.
 # (`|| true` swallows the SIGPIPE `head` raises on `tr` under `set -o pipefail`.)
 rand=$(LC_ALL=C tr -dc 'a-z' </dev/urandom | head -c 8) || true
 PROJECT_NAME="${PROJECT_NAME:-fast${rand}}"  # 4 + 8 = 12 chars, all lowercase
 
 echo "==> Network:            $NETWORK"
-echo "==> Tansu (custom):     $TANSU_ID"
+echo "==> Econ-build-tansu (custom):     $TANSU_ID"
 echo "==> Run id:             $RUN_ID"
 echo "==> Maintainer:         $MAINTAINER_ID ($MAINTAINER_ADDR)"
 echo "==> Voter:              $VOTER_ID ($VOTER_ADDR)"
@@ -158,12 +158,12 @@ echo "==> Installing manager contract on registry"
 invoke --id "$REGISTRY_ID" --source "$MAINTAINER_ID" --send=yes \
     -- set_manager --new_manager "$MANAGER_ID" >/dev/null
 
-# 4b. Hand Tansu maintainership over to the manager. After this, the manager
-#     is the sole project maintainer — so when `trigger` calls Tansu.execute,
-#     Tansu's `maintainer.require_auth` is satisfied by contract-implicit
+# 4b. Hand Econ-build-tansu maintainership over to the manager. After this, the manager
+#     is the sole project maintainer — so when `trigger` calls Econ-build-tansu.execute,
+#     Econ-build-tansu's `maintainer.require_auth` is satisfied by contract-implicit
 #     auth (manager is the direct caller) and the recorder doesn't need to
 #     synthesize a non-root auth entry.
-echo "==> Tansu.update_config — replace maintainers with [$MANAGER_ID]"
+echo "==> Econ-build-tansu.update_config — replace maintainers with [$MANAGER_ID]"
 invoke --id "$TANSU_ID" --source "$MAINTAINER_ID" --send=yes \
     -- update_config \
     --maintainer "$MAINTAINER_ADDR" \
@@ -175,7 +175,7 @@ invoke --id "$TANSU_ID" --source "$MAINTAINER_ID" --send=yes \
 # 5. Create proposal whose outcome targets registry.publish_hash directly.
 #    The manager pre-authorizes this specific outcome via
 #    `authorize_as_current_contract` inside `trigger`, then drives
-#    Tansu.execute itself — single tx, no non-root auth gymnastics.
+#    Econ-build-tansu.execute itself — single tx, no non-root auth gymnastics.
 NOW=$(date +%s)
 VOTING_ENDS_AT=$((NOW + MIN_VOTING_PERIOD + 15))
 echo "==> Creating proposal (voting_ends_at=$VOTING_ENDS_AT, in ~$((VOTING_ENDS_AT-NOW))s)"
@@ -226,8 +226,8 @@ while (( $(date +%s) < WAIT_UNTIL )); do
 done
 echo ""
 
-# 8. manager.trigger drives Tansu.execute + the publish in one tx.
-echo "==> manager.trigger -> Tansu.execute -> registry.publish_hash (single tx)"
+# 8. manager.trigger drives Econ-build-tansu.execute + the publish in one tx.
+echo "==> manager.trigger -> Econ-build-tansu.execute -> registry.publish_hash (single tx)"
 invoke --id "$MANAGER_ID" --source "$MAINTAINER_ID" --send=yes \
     -- trigger --proposal_id "$PROPOSAL_ID" >/dev/null
 
@@ -243,14 +243,14 @@ else
     exit 1
 fi
 
-# 10. Replay guard — second manager.trigger calls into Tansu.execute again,
+# 10. Replay guard — second manager.trigger calls into Econ-build-tansu.execute again,
 #     which panics with ProposalActive (#402) because the proposal is no
 #     longer Active.
 echo "==> Replay check — second manager.trigger must fail (ProposalActive)"
 REPLAY_OUT=$(invoke --id "$MANAGER_ID" --source "$MAINTAINER_ID" --send=yes \
     -- trigger --proposal_id "$PROPOSAL_ID" 2>&1 || true)
 if grep -qE 'ProposalActive|Error\(Contract, ?#402\)' <<<"$REPLAY_OUT"; then
-    echo "    ✓ replay rejected by Tansu"
+    echo "    ✓ replay rejected by Econ-build-tansu"
 else
     echo "    ❌ replay was NOT rejected" >&2
     echo "$REPLAY_OUT" >&2
@@ -260,7 +260,7 @@ fi
 cat <<EOF
 
 ✅ Fast real-Tansu E2E pass
-   tansu:    $TANSU_ID
+   Econ-build-tansu:    $TANSU_ID
    project:  $PROJECT_NAME ($PROJECT_KEY)
    period:   ${MIN_VOTING_PERIOD}s
    registry: $REGISTRY_ID

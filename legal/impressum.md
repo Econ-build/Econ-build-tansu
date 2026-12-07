@@ -29,4 +29,4 @@ Aufsichtsbehörde: Bezirkshauptmannschaft Voitsberg
 
 ## Grundlegende Richtung
 
-Information über Tansu, eine Anwendung für die Governance von Open-Source-Projekten auf der Stellar-Blockchain, und ihre Dokumentation.
+Information über Econ-build-tansu, eine Anwendung für die Governance von Open-Source-Projekten auf der Stellar-Blockchain, und ihre Dokumentation.

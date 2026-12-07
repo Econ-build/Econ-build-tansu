@@ -61,7 +61,7 @@ repos:
         entry: bash -c "cd website && bun linter"
 
       # our custom action
-      - id: tansu
+      - id: Econ-build-tansu
         name: Send hash to Soroban contract before push
         language: python
         additional_dependencies:

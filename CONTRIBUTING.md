@@ -137,13 +137,13 @@ up to date here first.
 
 The dApp can be deployed to two Netlify projects:
 
-- Staging: `https://testnet.tansu.dev` (`b637f4df-4886-4cc7-bc3b-6bfa12e6f351`)
-- Production: `https://app.tansu.dev` (`12f7130e-323b-42d5-b2cb-69df80676a79`)
+- Staging: `https://testnet.Econ-build-tansu.dev` (`b637f4df-4886-4cc7-bc3b-6bfa12e6f351`)
+- Production: `https://app.Econ-build-tansu.dev` (`12f7130e-323b-42d5-b2cb-69df80676a79`)
 
 Automatic Netlify branch deploy sources:
 
-- Staging (`testnet.tansu.dev`): branch `main`.
-- Production (`app.tansu.dev`): branch `app_prod`.
+- Staging (`testnet.Econ-build-tansu.dev`): branch `main`.
+- Production (`app.Econ-build-tansu.dev`): branch `app_prod`.
 
 Locally we can test using the Netlify CLI:
 
@@ -209,7 +209,7 @@ The commands to copy are the
    `make contract_approve_upgrade network=<network>` where the threshold asks for it,
    and, after the timelock, `make contract_finalize_upgrade network=<network>`, which
    prints the hash of the code on-chain.
-4. `make contract_declare_release tag=v3.0.1 network=<network>` declares the release on Tansu
+4. `make contract_declare_release tag=v3.0.1 network=<network>` declares the release on Econ-build-tansu
    (its commit, and its provenance and SBOM as evidence), and each contract's release WASM goes on
    the [Stellar Registry](https://stellar.rgstry.xyz), one Radicle job per contract:
    `make radicle_register wasm=<release WASM> tag=<vX.Y.Z> network=<network>`,

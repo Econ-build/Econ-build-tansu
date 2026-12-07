@@ -1,5 +1,5 @@
 [package]
-name = "tansu"
+name = "Econ-build-tansu"
 version = "4.0.0"
 edition.workspace = true
 publish = false

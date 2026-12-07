@@ -14,10 +14,10 @@ mod events;
 mod tests;
 mod types;
 
-contractmeta!(key = "Description", val = "Tansu");
+contractmeta!(key = "Description", val = "Econ-build-tansu");
 
 #[contract]
-pub struct Tansu;
+pub struct Econ-build-tansu;
 
 pub trait TansuTrait {
     fn __constructor(env: Env, admin: Address, collateral: Address, executor: Address);

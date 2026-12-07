@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
-# End-to-end test of registry-tansu-manager against the **live** Tansu DAO on
+# End-to-end test of registry-tansu-manager against the **live** Econ-build-tansu DAO on
 # Stellar testnet — exercises the full vote-then-execute cycle, no stub.
 #
-# Two-phase, because Tansu enforces a 24-hour minimum voting period (hardcoded
+# Two-phase, because Econ-build-tansu enforces a 24-hour minimum voting period (hardcoded
 # `MIN_VOTING_PERIOD = 24*3600` in contract_dao.rs, no env override):
 #
 #   $ ./e2e-real-tansu-testnet.sh setup
-#         -> registers a fresh Tansu project, deploys registry + manager,
-#            uploads registry.wasm (payload), creates a publish_hash proposal on Tansu,
+#         -> registers a fresh Econ-build-tansu project, deploys registry + manager,
+#            uploads registry.wasm (payload), creates a publish_hash proposal on Econ-build-tansu,
 #            votes yes, saves state to a sidecar file.
 #         -> prints the exact follow-up command + timestamp.
 #
 #   $ ./e2e-real-tansu-testnet.sh finalize [state-file]   # ≥ 24h later
-#         -> calls Tansu.execute (Active -> Approved),
+#         -> calls Econ-build-tansu.execute (Active -> Approved),
 #            calls manager.execute (forwards to registry.publish_hash),
 #            verifies the published wasm hash on the registry.
 #
-# Live Tansu (testnet):
+# Live Econ-build-tansu (testnet):
 #   CBXKUSLQPVF35FYURR5C42BPYA5UOVDXX2ELKIM2CAJMCI6HXG2BHGZA
 #   https://stellar.expert/explorer/testnet/contract/CBXKUSLQPVF35FYURR5C42BPYA5UOVDXX2ELKIM2CAJMCI6HXG2BHGZA
 # Collateral token (testnet XLM via native SAC):
 #   CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
 # Proposal collateral: 7 XLM (PROPOSAL_COLLATERAL); voting also takes 2 XLM
-# per voter (VOTE_COLLATERAL). Both refunded on Tansu.execute.
+# per voter (VOTE_COLLATERAL). Both refunded on Econ-build-tansu.execute.
 
 set -euo pipefail
 
@@ -41,7 +41,7 @@ usage() {
     cat <<EOF >&2
 Usage: $0 <setup|finalize> [state-file]
 
-  setup       Run phase 1: register Tansu project, deploy registry + manager,
+  setup       Run phase 1: register Econ-build-tansu project, deploy registry + manager,
               create + vote on proposal. Writes state to:
                 $SCRIPT_DIR/e2e-real-tansu-state-<RUN_ID>.env
   finalize    Run phase 2 (after voting_ends_at):
@@ -50,7 +50,7 @@ Usage: $0 <setup|finalize> [state-file]
 
 Env:
   NETWORK         Stellar network alias (default: testnet)
-  TANSU_ID        Tansu contract id (default: live testnet Tansu)
+  TANSU_ID        Econ-build-tansu contract id (default: live testnet Econ-build-tansu)
 EOF
     exit 1
 }
@@ -86,7 +86,7 @@ phase_setup() {
     RUN_ID="${RUN_ID:-$(date +%s)}"
     STATE_FILE="$SCRIPT_DIR/e2e-real-tansu-state-${RUN_ID}.env"
     PAYLOAD_VERSION="${PAYLOAD_VERSION:-0.1.0}"
-    # Tansu enforces project name ≤ 15 chars. The name is also registered on
+    # Econ-build-tansu enforces project name ≤ 15 chars. The name is also registered on
     # SorobanDomain under TLD .xlm, whose `validate_domain` requires bytes in
     # `[a-z]` only — no digits, no hyphens, no uppercase. Use a readable prefix
     # plus a random lowercase tag; the chosen name is persisted to the state
@@ -105,16 +105,16 @@ phase_setup() {
     VOTER_ADDR=$(stellar keys address "$VOTER_ID")
 
     echo "==> Network:     $NETWORK"
-    echo "==> Tansu:       $TANSU_ID"
+    echo "==> Econ-build-tansu:       $TANSU_ID"
     echo "==> Run id:      $RUN_ID"
     echo "==> Maintainer:  $MAINTAINER_ID ($MAINTAINER_ADDR)"
     echo "==> Voter:       $VOTER_ID ($VOTER_ADDR)"
     echo "==> State file:  $STATE_FILE"
 
-    # 1. Register a fresh project on Tansu. The function returns the project_key
-    #    (Bytes — keccak256(name) inside Tansu). We capture it for the manager
+    # 1. Register a fresh project on Econ-build-tansu. The function returns the project_key
+    #    (Bytes — keccak256(name) inside Econ-build-tansu). We capture it for the manager
     #    constructor and proposal-target lookup.
-    echo "==> Registering Tansu project '$PROJECT_NAME'"
+    echo "==> Registering Econ-build-tansu project '$PROJECT_NAME'"
     PROJECT_KEY_RAW=$(invoke --id "$TANSU_ID" --source "$MAINTAINER_ID" \
         --send=yes -- register \
         --maintainer "$MAINTAINER_ADDR" \
@@ -126,12 +126,12 @@ phase_setup() {
     PROJECT_KEY="${PROJECT_KEY_RAW//\"/}"
     echo "    project_key: $PROJECT_KEY"
 
-    # 2. Add both maintainer and voter as Tansu members. Tansu auto-adds the
+    # 2. Add both maintainer and voter as Econ-build-tansu members. Econ-build-tansu auto-adds the
     #    proposer to the Abstain group on `create_proposal`, so the maintainer
     #    (proposer) can't be the one casting an Approve — we need a second
     #    account whose default vote weight of 1 is enough to carry a single-
     #    voter Approve over the proposer's Abstain.
-    echo "==> Adding maintainer + voter as Tansu members"
+    echo "==> Adding maintainer + voter as Econ-build-tansu members"
     invoke --id "$TANSU_ID" --source "$MAINTAINER_ID" --send=yes \
         -- add_member \
         --member_address "$MAINTAINER_ADDR" \
@@ -157,7 +157,7 @@ phase_setup() {
         -- --admin "$MAINTAINER_ADDR" --manager "\"$MAINTAINER_ADDR\"")
     echo "    registry:    $REGISTRY_ID"
 
-    # 5. Deploy registry-tansu-manager, pointing at LIVE Tansu + our registry.
+    # 5. Deploy registry-tansu-manager, pointing at LIVE Econ-build-tansu + our registry.
     echo "==> Deploying registry-tansu-manager"
     MANAGER_ID=$(stellar contract deploy --wasm "$MANAGER_WASM" \
         --source "$MAINTAINER_ID" --network "$NETWORK" \
@@ -169,17 +169,17 @@ phase_setup() {
     echo "    manager:     $MANAGER_ID"
 
     # 6. Swap registry's manager to the manager contract. From here on, all
-    #    manager-gated registry ops MUST come through Tansu proposals.
+    #    manager-gated registry ops MUST come through Econ-build-tansu proposals.
     echo "==> Installing manager contract on registry"
     invoke --id "$REGISTRY_ID" --source "$MAINTAINER_ID" --send=yes \
         -- set_manager --new_manager "$MANAGER_ID" >/dev/null
 
-    # 6b. Hand Tansu maintainership over to the manager. After this, when the
+    # 6b. Hand Econ-build-tansu maintainership over to the manager. After this, when the
     #     finalize phase calls `manager.trigger(proposal_id)`, the manager is
-    #     the direct caller of Tansu.execute, so Tansu's internal
+    #     the direct caller of Econ-build-tansu.execute, so Econ-build-tansu's internal
     #     `maintainer.require_auth` is satisfied by contract-implicit auth
     #     (no auth entry needed, no non-root recording issue).
-    echo "==> Tansu.update_config — replace maintainers with [$MANAGER_ID]"
+    echo "==> Econ-build-tansu.update_config — replace maintainers with [$MANAGER_ID]"
     invoke --id "$TANSU_ID" --source "$MAINTAINER_ID" --send=yes \
         -- update_config \
         --maintainer "$MAINTAINER_ADDR" \
@@ -209,7 +209,7 @@ phase_setup() {
 EOF
 )
 
-    echo "==> Creating Tansu proposal (voting_ends_at=$VOTING_ENDS_AT)"
+    echo "==> Creating Econ-build-tansu proposal (voting_ends_at=$VOTING_ENDS_AT)"
     PROPOSAL_ID_RAW=$(invoke --id "$TANSU_ID" --source "$MAINTAINER_ID" --send=yes \
         -- create_proposal \
         --proposer "$MAINTAINER_ADDR" \
@@ -299,13 +299,13 @@ phase_finalize() {
         exit 1
     fi
 
-    # 1. manager.trigger drives Tansu.execute + the publish in one tx. The
-    #    manager (set as Tansu maintainer in setup step 6b) is the direct
-    #    caller of Tansu.execute, satisfying Tansu's
+    # 1. manager.trigger drives Econ-build-tansu.execute + the publish in one tx. The
+    #    manager (set as Econ-build-tansu maintainer in setup step 6b) is the direct
+    #    caller of Econ-build-tansu.execute, satisfying Econ-build-tansu's
     #    `maintainer.require_auth`. The manager pre-authorizes the registry
     #    publish via `authorize_as_current_contract`, satisfying the
     #    registry's `manager.require_auth`. Single tx.
-    echo "==> manager.trigger -> Tansu.execute -> registry.publish_hash (single tx)"
+    echo "==> manager.trigger -> Econ-build-tansu.execute -> registry.publish_hash (single tx)"
     invoke --id "$MANAGER_ID" --source "$MAINTAINER_ID" --send=yes \
         -- trigger --proposal_id "$PROPOSAL_ID" >/dev/null
 
@@ -321,12 +321,12 @@ phase_finalize() {
         exit 1
     fi
 
-    # 3. Replay guard — Tansu's own ProposalActive check.
+    # 3. Replay guard — Econ-build-tansu's own ProposalActive check.
     echo "==> Replay check — second manager.trigger must fail (ProposalActive)"
     REPLAY_OUT=$(invoke --id "$MANAGER_ID" --source "$MAINTAINER_ID" --send=yes \
         -- trigger --proposal_id "$PROPOSAL_ID" 2>&1 || true)
     if grep -qE 'ProposalActive|Error\(Contract, ?#402\)' <<<"$REPLAY_OUT"; then
-        echo "    ✓ replay rejected by Tansu"
+        echo "    ✓ replay rejected by Econ-build-tansu"
     else
         echo "    ❌ replay was NOT rejected" >&2
         echo "$REPLAY_OUT" >&2
@@ -336,7 +336,7 @@ phase_finalize() {
     cat <<EOF
 
 ✅ Real-Tansu E2E pass
-   tansu:    $TANSU_ID
+   Econ-build-tansu:    $TANSU_ID
    project:  $PROJECT_NAME ($PROJECT_KEY)
    registry: $REGISTRY_ID
    manager:  $MANAGER_ID

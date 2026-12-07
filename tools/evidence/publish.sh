@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Publish off-chain supply-chain evidence for a Tansu project commit.
+# Publish off-chain supply-chain evidence for a Econ-build-tansu project commit.
 #
 # Uploads an artifact (SBOM, vulnerability scan, attestation bundle, ...) to
 # IPFS and records the resulting content identifier (CID) on-chain by calling

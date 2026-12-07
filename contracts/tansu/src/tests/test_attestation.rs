@@ -1194,7 +1194,7 @@ fn revoke_attestation_allowed_after_losing_maintainer_status() {
         .contract
         .attest(&setup.mando, &project_key, &commit_hash, &target, &None);
 
-    let url = String::from_str(&setup.env, "github.com/tansu");
+    let url = String::from_str(&setup.env, "Econ-build/Econ-build-tansu");
     let ipfs = String::from_str(&setup.env, "2ef4f49fdd8fa9dc463f1f06a094c26b88710990");
     let remaining = vec![&setup.env, setup.grogu.clone()];
     setup.contract.update_config(
@@ -1337,7 +1337,7 @@ fn finality_is_updated_against_maintainer_growth() {
     assert!(status.is_final);
     assert_eq!(status.finalized_at, Some(7_000));
 
-    let url = String::from_str(&setup.env, "github.com/tansu");
+    let url = String::from_str(&setup.env, "Econ-build/Econ-build-tansu");
     let ipfs = String::from_str(&setup.env, "2ef4f49fdd8fa9dc463f1f06a094c26b88710990");
     let grown = vec![
         &setup.env,
@@ -1629,7 +1629,7 @@ fn stale_attestationes_stop_counting_and_resume_when_re_added() {
     assert_eq!(status.attested, 1);
     assert_eq!(status.total, 2);
 
-    let url = String::from_str(&setup.env, "github.com/tansu");
+    let url = String::from_str(&setup.env, "Econ-build/Econ-build-tansu");
     let ipfs = String::from_str(&setup.env, "2ef4f49fdd8fa9dc463f1f06a094c26b88710990");
 
     let without_mando = vec![&setup.env, setup.grogu.clone()];
@@ -1698,7 +1698,7 @@ fn re_added_maintainer_cannot_attest_twice() {
         .contract
         .attest(&setup.mando, &project_key, &commit_hash, &target, &None);
 
-    let url = String::from_str(&setup.env, "github.com/tansu");
+    let url = String::from_str(&setup.env, "Econ-build/Econ-build-tansu");
     let ipfs = String::from_str(&setup.env, "2ef4f49fdd8fa9dc463f1f06a094c26b88710990");
 
     setup.contract.update_config(

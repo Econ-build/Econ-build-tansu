@@ -1,10 +1,10 @@
-# Privacy Policy - Tansu
+# Privacy Policy - Econ-build-tansu
 
 **Last Updated: 30 September 2026**
 
 ## 1. Introduction
 
-Consulting Manao GmbH ("Company", "we", "us") operates the Tansu decentralized governance platform ("dApp", "Service") at app.tansu.dev and testnet.tansu.dev, and the Tansu website at tansu.dev. This Privacy Policy explains which personal data we process, for what purpose, and your rights under the General Data Protection Regulation (GDPR), the Austrian Data Protection Act (DSG) and the Austrian Telecommunications Act 2021 (TKG 2021).
+Consulting Manao GmbH ("Company", "we", "us") operates the Econ-build-tansu decentralized governance platform ("dApp", "Service") at app.Econ-build-tansu.dev and testnet.Econ-build-tansu.dev, and the Econ-build-tansu website at Econ-build-tansu.dev. This Privacy Policy explains which personal data we process, for what purpose, and your rights under the General Data Protection Regulation (GDPR), the Austrian Data Protection Act (DSG) and the Austrian Telecommunications Act 2021 (TKG 2021).
 
 **Universal Application**: This Privacy Policy applies to every user, wherever they live.
 
@@ -103,7 +103,7 @@ We do not rely on consent (Article 6(1)(a)) for any processing. Storage on your 
 These providers process data on our behalf, under our accounts:
 
 - **Netlify, Inc.** (USA): hosts the dApp and the website
-- **Cloudflare, Inc.** (USA): runs the upload service at ipfs.tansu.dev and ipfs-testnet.tansu.dev
+- **Cloudflare, Inc.** (USA): runs the upload service at ipfs.Econ-build-tansu.dev and ipfs-testnet.Econ-build-tansu.dev
 - **Filebase, Inc.** (USA): stores the files you upload on IPFS
 - **Pinata**: keeps a second copy of uploaded files, when configured
 
@@ -113,9 +113,9 @@ These providers process data on our behalf, under our accounts:
 
 | Host | Run by | When | What it receives |
 | --- | --- | --- | --- |
-| app.tansu.dev, testnet.tansu.dev, tansu.dev | Netlify, for us | Every visit | Your IP address, the pages and files requested, your user agent |
-| ipfs.tansu.dev, ipfs-testnet.tansu.dev | Cloudflare, for us | When you save a profile, project, proposal, vote comment or other file | Your IP address, the files, and the signed transaction with your Stellar address |
-| radicle.consulting-manao.com | Us: a Radicle seed node | The home page (Tansu's logo); the Tansu repository | Your IP address, the file requested |
+| app.Econ-build-tansu.dev, testnet.Econ-build-tansu.dev, Econ-build-tansu.dev | Netlify, for us | Every visit | Your IP address, the pages and files requested, your user agent |
+| ipfs.Econ-build-tansu.dev, ipfs-testnet.Econ-build-tansu.dev | Cloudflare, for us | When you save a profile, project, proposal, vote comment or other file | Your IP address, the files, and the signed transaction with your Stellar address |
+| radicle.consulting-manao.com | Us: a Radicle seed node | The home page (Econ-build-tansu's logo); the Econ-build-tansu repository | Your IP address, the file requested |
 
 ### 6.3 Hosts Your Browser Calls Directly
 
@@ -124,8 +124,8 @@ The dApp and the website call these hosts directly from your browser. None of th
 | Host | Operator | When | What it receives besides your IP address |
 | --- | --- | --- | --- |
 | ipfs.filebase.io | Filebase, Inc. (public IPFS gateway) | When the dApp shows content stored on IPFS | The content requested |
-| soroban-testnet.stellar.org, horizon-testnet.stellar.org | Stellar Development Foundation | testnet.tansu.dev: when it reads the blockchain or sends your transaction | Your Stellar address, the transactions you send |
-| The Stellar RPC and Horizon servers configured for app.tansu.dev | Their providers | app.tansu.dev: when it reads the blockchain or sends your transaction | Your Stellar address, the transactions you send |
+| soroban-testnet.stellar.org, horizon-testnet.stellar.org | Stellar Development Foundation | testnet.Econ-build-tansu.dev: when it reads the blockchain or sends your transaction | Your Stellar address, the transactions you send |
+| The Stellar RPC and Horizon servers configured for app.Econ-build-tansu.dev | Their providers | app.Econ-build-tansu.dev: when it reads the blockchain or sends your transaction | Your Stellar address, the transactions you send |
 | api.github.com, raw.githubusercontent.com | GitHub, Inc. | A project on GitHub; a GitHub identity | The repository or account read |
 | gitlab.com | GitLab Inc. | A project on GitLab; a GitLab identity | The repository or account read |
 | api.bitbucket.org | Atlassian | A project on Bitbucket | The repository read |
@@ -158,7 +158,7 @@ We do not sell, rent, or trade your personal data to third parties for commercia
 
 - **Encryption**: The dApp, the website and the upload service are served over HTTPS only
 - **Wallet Approval**: Every transaction needs your approval in your wallet
-- **Upload Checks**: The upload service accepts a file only with a signed Tansu transaction that names it, and keeps its storage credentials as Cloudflare secrets
+- **Upload Checks**: The upload service accepts a file only with a signed Econ-build-tansu transaction that names it, and keeps its storage credentials as Cloudflare secrets
 - **No Framing**: No other site may embed the dApp in a frame
 
 ### 7.2 Blockchain Security

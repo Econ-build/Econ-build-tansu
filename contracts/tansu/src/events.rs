@@ -1,4 +1,4 @@
-//! Event definitions for the Tansu contract.
+//! Event definitions for the Econ-build-tansu contract.
 
 use soroban_sdk::{Address, Bytes, BytesN, String, Vec, contractevent};
 

@@ -1,14 +1,14 @@
-# Terms of Service - Tansu
+# Terms of Service - Econ-build-tansu
 
 **Last Updated: 7 November 2026**
 
 ## 1. Introduction
 
-Welcome to Tansu ("the dApp"), a decentralized governance platform operated by Consulting Manao GmbH ("Company", "we", "us"), Köppling 35, 8565 Söding-Sankt Johann, Austria (FN 571029z, Landesgericht für ZRS Graz). By accessing or using the dApp, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the dApp.
+Welcome to Econ-build-tansu ("the dApp"), a decentralized governance platform operated by Consulting Manao GmbH ("Company", "we", "us"), Köppling 35, 8565 Söding-Sankt Johann, Austria (FN 571029z, Landesgericht für ZRS Graz). By accessing or using the dApp, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the dApp.
 
-Tansu is a decentralized application built on the Stellar blockchain that provides on-chain project governance, community voting, and transparent decision-making for open-source projects.
+Econ-build-tansu is a decentralized application built on the Stellar blockchain that provides on-chain project governance, community voting, and transparent decision-making for open-source projects.
 
-**Please Note**: We recommend reading our Privacy Policy alongside these Terms to understand how your data is processed. The dApp runs in your browser and reads the Stellar blockchain, IPFS and git hosts directly. We keep no user database; the upload service we run puts your files on IPFS, and our Radicle seed node serves the Tansu repository.
+**Please Note**: We recommend reading our Privacy Policy alongside these Terms to understand how your data is processed. The dApp runs in your browser and reads the Stellar blockchain, IPFS and git hosts directly. We keep no user database; the upload service we run puts your files on IPFS, and our Radicle seed node serves the Econ-build-tansu repository.
 
 ## 2. Definitions
 
@@ -24,7 +24,7 @@ To help you understand these Terms, we've defined key terms used throughout this
 
 **Maintainer**: An authorized user who can manage project settings, update commit hashes, and execute proposals.
 
-**Member**: A registered user of the Tansu platform with associated profile and voting capabilities.
+**Member**: A registered user of the Econ-build-tansu platform with associated profile and voting capabilities.
 
 **Project**: An on-chain registered open-source project with associated governance, metadata, and maintainers.
 
@@ -38,9 +38,9 @@ To help you understand these Terms, we've defined key terms used throughout this
 
 **Smart Contract**: Self-executing contracts deployed on the Stellar blockchain that govern platform operations.
 
-**Registration Collateral**: A 5 XLM deposit paid to the Tansu smart contract when registering a project. It is not refunded: it is the price of a unique on-chain project name.
+**Registration Collateral**: A 5 XLM deposit paid to the Econ-build-tansu smart contract when registering a project. It is not refunded: it is the price of a unique on-chain project name.
 
-**Stellar Network**: The decentralized blockchain network on which Tansu operates.
+**Stellar Network**: The decentralized blockchain network on which Econ-build-tansu operates.
 
 **Voting Weight**: The influence a member has in governance decisions, determined by badges (default), token balance (token-weighted proposals), or NQG scores (SCF Public Goods project).
 
@@ -48,19 +48,19 @@ To help you understand these Terms, we've defined key terms used throughout this
 
 ## 3. Eligibility and Account Requirements
 
-To use Tansu's services, you must meet the following requirements:
+To use Econ-build-tansu's services, you must meet the following requirements:
 
 **Age**: You must be at least 18 years old to use our services.
 
 **Restricted Jurisdictions**: You may not use our services if you reside in or are subject to the laws of FATF (Financial Action Task Force) high-risk or non-cooperative jurisdictions, or if you are subject to sanctions imposed by the United Nations, European Union, or Austria. Current FATF lists are available at fatf-gafi.org. You are also prohibited if using our services is illegal in your country.
 
-**Stellar Wallet**: You must use a third-party Stellar wallet to authenticate your Stellar Account. Tansu does not provide wallet services, and you are responsible for securing your wallet and private keys.
+**Stellar Wallet**: You must use a third-party Stellar wallet to authenticate your Stellar Account. Econ-build-tansu does not provide wallet services, and you are responsible for securing your wallet and private keys.
 
 **Member Registration**: You must register as a member to participate in governance activities. Registration requires providing accurate information and may include profile data stored on IPFS.
 
 ## 4. Services Description
 
-Tansu provides a comprehensive governance platform with the following core functionalities:
+Econ-build-tansu provides a comprehensive governance platform with the following core functionalities:
 
 **Project Registration**: On-chain project tracking with a 5 XLM collateral deposit, unique project name, commit hash verification, and maintainer management.
 
@@ -74,9 +74,9 @@ Tansu provides a comprehensive governance platform with the following core funct
 
 **Donations**: XLM transfer functionality allowing users to donate to projects.
 
-**Collateral System**: Fixed amount set by Tansu in smart contracts, required for proposal creation. Proposal collateral is returned to the proposer when the proposal is executed, whatever the outcome of the vote, and kept by the smart contract if the proposal is revoked.
+**Collateral System**: Fixed amount set by Econ-build-tansu in smart contracts, required for proposal creation. Proposal collateral is returned to the proposer when the proposal is executed, whatever the outcome of the vote, and kept by the smart contract if the proposal is revoked.
 
-**Free Service**: Tansu is provided free of charge. Users are only responsible for blockchain transaction fees (gas fees) paid directly to the Stellar Network.
+**Free Service**: Econ-build-tansu is provided free of charge. Users are only responsible for blockchain transaction fees (gas fees) paid directly to the Stellar Network.
 
 ## 5. User Responsibilities
 
@@ -134,7 +134,7 @@ You acknowledge and accept the following risks:
 **What We May Remove or Restrict**:
 
 - We may stop pinning a file on the pinning services we use (Filebase, and Pinata when configured)
-- Tansu admins may revoke a proposal where the smart contract allows it
+- Econ-build-tansu admins may revoke a proposal where the smart contract allows it
 
 **Human Decisions**: People take every moderation decision. We use no automated tools to detect, review or decide on content.
 
@@ -173,7 +173,7 @@ You acknowledge and accept the following risks:
 
 ### 8.1 Proposal Submission and Collateral
 
-**Collateral Requirement**: Proposals require collateral in XLM to prevent spam and ensure serious submissions. The collateral amount is fixed and set by Tansu in the smart contract.
+**Collateral Requirement**: Proposals require collateral in XLM to prevent spam and ensure serious submissions. The collateral amount is fixed and set by Econ-build-tansu in the smart contract.
 
 **Collateral Reimbursement**: Proposal collateral is returned to the proposer when the proposal is executed, whether it was approved, rejected or cancelled.
 
@@ -202,7 +202,7 @@ You acknowledge and accept the following risks:
 **Revocation Process**:
 
 1. Maintainer initiates revocation through the dApp interface
-2. Collateral is forfeited: it stays in the Tansu smart contract
+2. Collateral is forfeited: it stays in the Econ-build-tansu smart contract
 3. Proposal is marked as revoked
 4. Voting is terminated
 5. Proposal cannot be re-submitted
@@ -218,13 +218,13 @@ You acknowledge and accept the following risks:
 
 ### 8.3 Registration Collateral and Name Disputes
 
-**Collateral Deposit**: Project registration pays a 5 XLM collateral deposit to the Tansu smart contract. The deposit is not refunded.
+**Collateral Deposit**: Project registration pays a 5 XLM collateral deposit to the Econ-build-tansu smart contract. The deposit is not refunded.
 
 **Misuse and Impersonation**: Governance processes may address reports of misuse, impersonation, or Terms violations.
 
 **Name Uniqueness**: Project names are unique on-chain identifiers (up to 15 characters). Disputes over project identity or maintainer authority are resolved through governance and maintainer actions described in this section, not through a separate domain registrar.
 
-**Registration Fees**: The collateral deposit is defined and enforced by the Tansu smart contract, not by third-party naming services.
+**Registration Fees**: The collateral deposit is defined and enforced by the Econ-build-tansu smart contract, not by third-party naming services.
 
 ## 9. Intellectual Property
 
@@ -258,7 +258,7 @@ Please review our separate Privacy Policy for complete details on data collectio
 
 ## 11. Disclaimers and Limitations of Liability
 
-**No Advice**: Tansu is a governance tool. Nothing in the dApp, in the content it shows or in its documentation is financial, investment, tax or legal advice.
+**No Advice**: Econ-build-tansu is a governance tool. Nothing in the dApp, in the content it shows or in its documentation is financial, investment, tax or legal advice.
 
 **Service Availability**: We do not guarantee continuous, uninterrupted access to our services.
 

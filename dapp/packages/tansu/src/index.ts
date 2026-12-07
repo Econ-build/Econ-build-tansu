@@ -1211,7 +1211,7 @@ export interface Client {
    * * `name` - The project name, 4 to 30 letters and digits
    * * `maintainers` - List of maintainer addresses for the project
    * * `url` - The project's Git repository URL
-   * * `ipfs` - CID of the tansu.toml file with associated metadata
+   * * `ipfs` - CID of the Econ-build-tansu.toml file with associated metadata
    * * `min_voting_period` - Optional minimum voting period override, in seconds
    * * `execute_delay` - Optional DAO execute timelock override, in seconds
    * * `attestation_threshold` - Optional finality threshold percent; when
@@ -1392,7 +1392,7 @@ export interface Client {
    * * `key` - The project key identifier
    * * `maintainers` - New list of maintainer addresses
    * * `url` - New Git repository URL
-   * * `ipfs` - New CID of the tansu.toml file with metadata
+   * * `ipfs` - New CID of the Econ-build-tansu.toml file with metadata
    * * `min_voting_period` - Optional new minimum voting period, in seconds
    * * `execute_delay` - Optional new DAO execute timelock, in seconds
    * * `attestation_threshold` - Optional new finality threshold percent;

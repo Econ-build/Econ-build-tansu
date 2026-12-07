@@ -1,7 +1,7 @@
 # Operations runbook
 
-This document describes how to configure and operate the Tansu Soroban contracts,
-and how to respond to incidents. It covers `contracts/tansu` and
+This document describes how to configure and operate the Econ-build-tansu Soroban contracts,
+and how to respond to incidents. It covers `Econ-build/Econ-build-tansu` and
 `contracts/registry-tansu-manager`. The dApp, the events service and the IPFS worker
 are only covered where they affect on-chain operations.
 
@@ -25,18 +25,18 @@ never listed here.
 | ---------------------------------------------------- | ---------------------------------------------------------- |
 | Admin, the identity `tansu-admin-mainnet`            | `GAEAODW6YYDMCGWLYZEF2FOXZGXKRGO4JESEEPJUEW6JAZQWCH3AJT5D` |
 | Admin, second key                                    | `GBMGZFAHF7IS4XTKMH5TMKDGEZL64GXOKCWX7QVMV3J67QDC4L7E5BFD` |
-| Maintainer of the `tansu` project                    | `GD4FXNCYPQWNDWZYZZD4WFYYFTP466IKAKCZOYE5TPFTSSOZDA4QF3ER` |
+| Maintainer of the `Econ-build-tansu` project                    | `GD4FXNCYPQWNDWZYZZD4WFYYFTP466IKAKCZOYE5TPFTSSOZDA4QF3ER` |
 | Owner of the dApp's domain (`PUBLIC_TANSU_OWNER_ID`) | `GD4FXNCYPQWNDWZYZZD4WFYYFTP466IKAKCZOYE5TPFTSSOZDA4QF3ER` |
 
 | Role on testnet                                              | Address                                                    |
 | ------------------------------------------------------------ | ---------------------------------------------------------- |
 | Admin, the identity `tansu-admin-testnet`                    | `GCILP4HWE2QGEO4KUMOZ6S6J3A46W47EVCGZW2YPYCPH5CQF6EACNBCN` |
 | Admin, second key                                            | `GBMGZFAHF7IS4XTKMH5TMKDGEZL64GXOKCWX7QVMV3J67QDC4L7E5BFD` |
-| Maintainer of the `tansu` project, `tansu-admin-testnet`     | `GCILP4HWE2QGEO4KUMOZ6S6J3A46W47EVCGZW2YPYCPH5CQF6EACNBCN` |
-| Maintainer of the `tansu` project, the identity `grogu`      | `GDKEVEDLMQALZ4CYRHLBCI7GJGWJNWZPWVXZPHGYPX6CS6EHBW3QDZIT` |
-| Maintainer of the `tansu` project                            | `GBNKPTZ6LUVSJASJB7X57NMZD6E3JEF2JQDF6KQVFVRTMO45LKS6XLPE` |
-| Maintainer of the `tansu` project                            | `GC53JCXZHW3SVNRE4CT6XFP46WX4ACFQU32P4PR3CU43OB7AKKMFXZ6Y` |
-| Maintainer of the `tansu` project, `chimpdao-nft-admin-testnet` | `GA4XYBSCE6DE33YW5DAA6CHBE7VAFEMR5EIPAIJZKUBBAJQKXL2PLYC5` |
+| Maintainer of the `Econ-build-tansu` project, `tansu-admin-testnet`     | `GCILP4HWE2QGEO4KUMOZ6S6J3A46W47EVCGZW2YPYCPH5CQF6EACNBCN` |
+| Maintainer of the `Econ-build-tansu` project, the identity `grogu`      | `GDKEVEDLMQALZ4CYRHLBCI7GJGWJNWZPWVXZPHGYPX6CS6EHBW3QDZIT` |
+| Maintainer of the `Econ-build-tansu` project                            | `GBNKPTZ6LUVSJASJB7X57NMZD6E3JEF2JQDF6KQVFVRTMO45LKS6XLPE` |
+| Maintainer of the `Econ-build-tansu` project                            | `GC53JCXZHW3SVNRE4CT6XFP46WX4ACFQU32P4PR3CU43OB7AKKMFXZ6Y` |
+| Maintainer of the `Econ-build-tansu` project, `chimpdao-nft-admin-testnet` | `GA4XYBSCE6DE33YW5DAA6CHBE7VAFEMR5EIPAIJZKUBBAJQKXL2PLYC5` |
 | Owner of the dApp's domain (`PUBLIC_TANSU_OWNER_ID`)         | `GCILP4HWE2QGEO4KUMOZ6S6J3A46W47EVCGZW2YPYCPH5CQF6EACNBCN` |
 
 The admin threshold is 1 on both networks. The ledger is the reference; compare this
@@ -59,7 +59,7 @@ The contract also references external contracts:
 | Executor         | `tansu-executor`, deployed with `make executor_deploy`                                    | Constructor, then `set_executor` (admin)         |
 | NQG contract     | stellar-membership, per project                                                           | `set_nqg_contract` (a maintainer of the project) |
 
-The executor runs proposal outcomes, so that an outcome never acts with Tansu's
+The executor runs proposal outcomes, so that an outcome never acts with Econ-build-tansu's
 authority. It has no storage, no admin and no upgrade: it must never hold funds or
 be given a role. To change it, deploy a new one and call `set_executor`.
 
@@ -178,8 +178,8 @@ tag=v4.0.0 wasm=release/v4.0.0/tansu_v4.0.0.wasm network=mainnet
 
 5. **Open.** When the release changes what the dApp or the upload worker call, they are
    deployed before the contract is used again: pause before finalizing, check
-   `https://ipfs.tansu.dev/health` and the dApp, then `make contract_unpause network=$network`.
-6. **Declare.** The maintainer of the Tansu project records the commit, and the provenance
+   `https://ipfs.Econ-build-tansu.dev/health` and the dApp, then `make contract_unpause network=$network`.
+6. **Declare.** The maintainer of the Econ-build-tansu project records the commit, and the provenance
    and the SBOM as evidence (`FILEBASE_TOKEN` in the environment; `sign=--sign-with-lab` for a wallet),
    and the author of the name publishes the hash of the WASM on the Stellar Registry
    (`dry=--dry-run` first: it prints the fee, which is high when the registry's own
@@ -284,7 +284,7 @@ approving, which can make the threshold impossible to reach.
 | Action                         | Who                            | Notes                                                                                                                                |
 | ------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `commit`                       | Maintainer                     | Full commit hash, 40 or 64 hexadecimal characters                                                                                    |
-| `set_evidence`                 | Maintainer                     | `make contract_set_evidence` records evidence for the Tansu project itself. Other projects call `tools/evidence/publish.sh` directly |
+| `set_evidence`                 | Maintainer                     | `make contract_set_evidence` records evidence for the Econ-build-tansu project itself. Other projects call `tools/evidence/publish.sh` directly |
 | `attest`, `revoke_attestation` | Maintainer, resp. the attester | Revocation is possible during `ATTESTATION_REVOCATION_WINDOW` and before finality                                                    |
 | `set_attestation_threshold`    | Maintainer                     | A higher value applies at once, a lower one after the notice window                                                                  |
 | `set_nqg_contract`             | Maintainer                     | Weights the project's votes with an NQG contract, or with badges again when cleared                                                  |
@@ -314,11 +314,11 @@ notice window, and `AttestationThresholdSet.activates_at` says when it applies.
 
 ### Registry manager
 
-`registry-tansu-manager` is deployed with `__constructor(tansu, project_key, registry)`.
+`registry-tansu-manager` is deployed with `__constructor(Econ-build-tansu, project_key, registry)`.
 It has no admin and no upgrade path, so these three values are fixed. Changing one of
 them means deploying a new manager and moving the project's maintainer entry to it.
 
-The manager must be a maintainer of the Tansu project it names. It then signs the call
+The manager must be a maintainer of the Econ-build-tansu project it names. It then signs the call
 given by the single outcome of an approved proposal. Hence, the outcome of every
 proposal on that project is reviewed before voting ends, and not only its
 description.
@@ -356,7 +356,7 @@ returned the 10 mainnet projects while 7 of their entries were archived.
 
 Data entries are paid by the transactions that use them. The maintainers extend the
 code and the instances, which every call needs. Extending them from the contract was
-considered and left out. Tansu sees about one write a week outside the quarterly votes,
+considered and left out. Econ-build-tansu sees about one write a week outside the quarterly votes,
 so each write would have to pay about 1 XLM to cover the code.
 
 An entry can be extended by hand with the Stellar CLI:
@@ -382,9 +382,9 @@ network settings:
 
 | Entry                | XLM per 180 days | XLM per year |
 | -------------------- | ---------------- | ------------ |
-| Tansu code (90.3 KB) | 118.5            | 240.3        |
+| Econ-build-tansu code (90.3 KB) | 118.5            | 240.3        |
 | Executor code        | 2.1              | 4.3          |
-| Tansu instance       | 0.16             | 0.32         |
+| Econ-build-tansu instance       | 0.16             | 0.32         |
 | Executor instance    | 0.03             | 0.05         |
 | **Total**            | **120.8**        | **245.0**    |
 
@@ -393,7 +393,7 @@ Restoring an archived entry costs about 0.17 XLM per KB, for 120 days. Expired c
 restored by the next caller in the same way, for about 79 XLM, so extend it before.
 
 Code pays on its size once parsed, not on its WASM size. The network adds the memory
-cost of the parsed module to the WASM size, then divides the rent by 3. For Tansu this
+cost of the parsed module to the WASM size, then divides the rent by 3. For Econ-build-tansu this
 is 1.42 MB, and 76% of it comes from the 21,038 WASM instructions. Hence, 1,000
 instructions fewer save about 4.2 XLM per 180 days.
 
@@ -479,7 +479,7 @@ live ballot and `proof` sums them: these are reads, and a simulation enforces on
 400 million instructions and 40 MiB of a transaction. `proof` passes that limit at
 about 37 anonymous ballots, so the dApp checks the tally in the browser instead.
 
-Limits and delays are constants in `contracts/tansu/src/types.rs`,
+Limits and delays are constants in `Econ-build/Econ-build-tansu/src/types.rs`,
 `contract_dao.rs` and `contract_versioning.rs`:
 
 | Constant                                                               | Meaning                                                    |
@@ -496,9 +496,9 @@ Limits and delays are constants in `contracts/tansu/src/types.rs`,
 
 ## Monitoring
 
-The events emitted by the contract are defined in `contracts/tansu/src/events.rs`.
+The events emitted by the contract are defined in `Econ-build/Econ-build-tansu/src/events.rs`.
 Read them with the RPC `getEvents` method, filtered on the contract id, for example
-`stellar events --network mainnet --id <tansu contract id> --start-ledger <ledger>`.
+`stellar events --network mainnet --id <Econ-build-tansu contract id> --start-ledger <ledger>`.
 
 The following events raise an alert:
 
@@ -541,7 +541,7 @@ of a Soroban transaction can contain the word `Error` even when it succeeded.
 | ---------------- | --------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
 | 2026-11-12 21:46 | Upload of the v4.0.0 WASM (78.01 XLM)   | `GAEAODW6…JT5D` | [`a0d73538…bf46`](https://stellar.expert/explorer/public/tx/a0d73538b01977ff3d4b6569394dc4937780a05e3d1abafc1845587388f1bf46) | code `0c254b05…4984` on the ledger                           |
 | 2026-11-12 21:46 | `propose_upgrade` to v4.0.0             | `GAEAODW6…JT5D` | [`d4a6af54…0f25`](https://stellar.expert/explorer/public/tx/d4a6af54873eb012a5077fde05ab6d969a1d894853db50716965c90d68260f25) | `get_upgrade_proposal`: that hash, executable 2026-11-13 21:46 |
-| 2026-11-12 22:05 | `tansu` 4.0.0 on the Stellar Registry (37.22 XLM, all rent: the call restored the registry's archived code and instance) | `GAEAODW6…JT5D` | [`c5ae0ed9…1267`](https://stellar.expert/explorer/public/tx/c5ae0ed97e15424e8f9f3ed8e94db1d54ce1c8c68614f32e122b3d1364ff1267) | `fetch-hash tansu --version 4.0.0`: `0c254b05…4984`, current version 4.0.0 |
+| 2026-11-12 22:05 | `Econ-build-tansu` 4.0.0 on the Stellar Registry (37.22 XLM, all rent: the call restored the registry's archived code and instance) | `GAEAODW6…JT5D` | [`c5ae0ed9…1267`](https://stellar.expert/explorer/public/tx/c5ae0ed97e15424e8f9f3ed8e94db1d54ce1c8c68614f32e122b3d1364ff1267) | `fetch-hash Econ-build-tansu --version 4.0.0`: `0c254b05…4984`, current version 4.0.0 |
 
 ## Incident response
 

@@ -1,9 +1,9 @@
 """Pre-push commit script.
 
-- [CONTRACT_ID]: contract address, default to Tansu's contract;
+- [CONTRACT_ID]: contract address, default to Econ-build-tansu's contract;
 - PROJECT_KEY: hex value of the project - Keccak256 hash.
 
-e.g. of project key for "tansu" using
+e.g. of project key for "Econ-build-tansu" using
 
 ```
 37ae83c06fde1043724743335ac2f3919307892ee6307cce8c0c63eaa549e156

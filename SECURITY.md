@@ -20,16 +20,16 @@ it.
 
 ## Scope
 
-- The Tansu contract (`contracts/tansu`) as deployed on testnet and mainnet
-- The dApp: [app.tansu.dev](https://app.tansu.dev) and
-  [testnet.tansu.dev](https://testnet.tansu.dev)
+- The Econ-build-tansu contract (`Econ-build/Econ-build-tansu`) as deployed on testnet and mainnet
+- The dApp: [app.Econ-build-tansu.dev](https://app.Econ-build-tansu.dev) and
+  [testnet.Econ-build-tansu.dev](https://testnet.Econ-build-tansu.dev)
 - The IPFS upload worker (`dapp/workers/ipfs-delegation`)
-- The website: [tansu.dev](https://tansu.dev)
+- The website: [Econ-build-tansu.dev](https://Econ-build-tansu.dev)
 
 Wallets, Stellar itself, IPFS gateways and the git hosts the dApp reads from
 are not ours: report to them directly.
 
-The audits of Tansu and their open items are in [`Audits/`](Audits/README.md).
+The audits of Econ-build-tansu and their open items are in [`Audits/`](Audits/README.md).
 
 ## Machine-readable contact
 

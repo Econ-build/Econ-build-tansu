@@ -5,9 +5,9 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-# clippy compiles the registry manager, which imports the Tansu WASM
+# clippy compiles the registry manager, which imports the Econ-build-tansu WASM
 rustup target add wasm32v1-none
-stellar contract build --package tansu
+stellar contract build --package Econ-build-tansu
 for dir in dapp website dapp/workers/ipfs-delegation; do
     (cd "$dir" && bun install --frozen-lockfile)
 done

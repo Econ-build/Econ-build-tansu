@@ -10,7 +10,7 @@
 # Flow:
 #   1. Deploy a fresh root registry (admin as bootstrap manager).
 #   2. Publish the registry wasm to that registry under the name `registry`.
-#   3. Deploy a tansu-stub (stand-in for the Tansu DAO; implements
+#   3. Deploy a tansu-stub (stand-in for the Econ-build-tansu DAO; implements
 #      `get_proposal` + a Tansu-like `execute` that auto-invokes the outcome).
 #   4. Deploy the registry-tansu-manager, pointing at the stub + registry.
 #   5. Admin installs the manager on the registry.
@@ -43,7 +43,7 @@ RUN_ID="${RUN_ID:-$(date +%s)}"
 PROPOSAL_ID="${PROPOSAL_ID:-1}"
 PAYLOAD_VERSION="${PAYLOAD_VERSION:-0.1.0}"
 CONTRACT_NAME="${CONTRACT_NAME:-subregistry-${RUN_ID}}"
-# 32-byte arbitrary project_key, hex-encoded. Tansu uses keccak256(name); we
+# 32-byte arbitrary project_key, hex-encoded. Econ-build-tansu uses keccak256(name); we
 # just need a stable 32-byte value the manager can store and the stub can key on.
 PROJECT_KEY="aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899"
 
@@ -117,7 +117,7 @@ stellar contract invoke --id "$REGISTRY_ID" \
     --wasm_hash "$PAYLOAD_HASH" \
     --version "$PAYLOAD_VERSION"
 
-# 3. Tansu stub.
+# 3. Econ-build-tansu stub.
 echo "==> Deploying tansu-stub"
 TANSU_ID=$(stellar contract deploy --wasm "$STUB_WASM" \
     --source "$ADMIN_ID" --network "$NETWORK" \
@@ -161,7 +161,7 @@ stellar contract invoke --id "$TANSU_ID" \
 # 7. Drive the proposal via manager.trigger. The manager reads the proposal
 #    from the stub, pre-authorizes the single outcome (registry.deploy) via
 #    `env.authorize_as_current_contract`, then calls the stub's
-#    `execute(...)`. The stub mimics real Tansu: auto-invokes the outcome via
+#    `execute(...)`. The stub mimics real Econ-build-tansu: auto-invokes the outcome via
 #    XCC; the registry's `manager.require_auth()` is satisfied by the
 #    pre-authorization, so the deploy lands in the same tx.
 echo "==> Driving proposal via manager.trigger"
@@ -186,7 +186,7 @@ DEPLOYED_MANAGER=$(stellar contract invoke --id "$DEPLOYED" \
     -- manager)
 echo "    manager() = $DEPLOYED_MANAGER"
 
-# 9. Replay guard — Tansu's own `if proposal.status != Active { panic }`
+# 9. Replay guard — Econ-build-tansu's own `if proposal.status != Active { panic }`
 #    (mirrored by the stub as `Error::ProposalActive = 402`).
 echo "==> Re-triggering proposal — must fail with ProposalActive"
 REPLAY_OUT=$(stellar contract invoke --id "$MANAGER_ID" \

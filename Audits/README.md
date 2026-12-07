@@ -1,9 +1,6 @@
 # Audits: current state
-
 Last updated: 2026-11-10 (contracts and worker round added). This page is the entry point: what has been assessed, what is open, where the reports are. Update it whenever an item is fixed or accepted, or a round is added.
-
 ## Where things stand
-
 | | |
 |---|---|
 | Latest assessment | [2026-11-10 pre-audit](2026-11-10-pre-audit.md) (contracts v4 and the rewritten upload worker, before the worker is deployed) |
@@ -12,11 +9,8 @@ Last updated: 2026-11-10 (contracts and worker round added). This page is the en
 | Result | No critical, high or medium. 1 low confirmed (H-1, known, now with a test that defeats its mitigation). 3 worker leads reproduced locally that each need one deployment fact (N-07, N-08, N-09). The worker's proof, the pruning and the manager's chain held |
 | Previous contracts round | [2026-11-09 contracts pre-audit](2026-11-09-contracts-pre-audit.md) at `d3ce864` (same contract source as now): 1 medium and 1 low confirmed (F-07, F-08), both open, not re-verified since |
 | Previous whole-repository round | [2026-11-09 pre-audit](2026-11-09-pre-audit.md) at `5c474a7`: 2 medium and 4 low confirmed, 6 leads that need a fact only the deployment shows. Fixed in code since: F-02 and F-06 in `140d9e9`; H-1 (partly) and H-2 in `302933a`. F-01 is accepted |
-
 ## Open items
-
 Severity is the verified one. "Open" means no change in the code yet.
-
 | ID | Severity | Area | What | Status |
 |---|---|---|---|---|
 | F-01 | Medium | Contract | `approve_upgrade` names no proposal: an admin's approval can move to a replacement upgrade | **Accepted, 2026-11-09:** the 24 h timelock lets another admin cancel. Depends on that timelock being in place |
@@ -38,21 +32,16 @@ Severity is the verified one. "Open" means no change in the code yet.
 | N-06 | Lead | CI | A third-party action at `@main` runs in a job that can mint a GitHub OIDC token | Owner check: which services trust the OIDC identity |
 | H-1 | Low | Contract | A maintainer of many cheap projects can fill any member's single record to the ledger entry limit (first noted as L-04 in the [2026-09-28 pre-audit](2026-09-28-pre-audit.md)) | Open. Mitigated in `302933a`, not closed: a member can remove a project from its own record, but re-adding costs the attacker one transaction. Confirmed by a test in the 2026-11-10 round and rated low there (510 projects, 2,550 XLM not returned; another project's badge for the member then fails, and the removal loses to the re-add). Structural fix: one entry per `(project, member)` |
 | H-2 | Low | Contract | Every proposal id was permanent, so 9,000 proposals closed a project's governance | Fixed in `302933a`: the page cap is removed |
-
 ## Still to do
-
-- Regenerate the bindings in `dapp/packages/tansu` with `make contract_bindings`: they carry the old `set_badges` and `get_dao` doc text (no signature changed).
-
+- Regenerate the bindings in `dapp/Econ-build/Econ-build-tansu` with `make contract_bindings`: they carry the old `set_badges` and `get_dao` doc text (no signature changed).
 ## Assessments
-
 One dated file per round, in this folder, newest first. Earlier rounds describe older code; their open items are not tracked above unless they appear there.
-
 | Date | Report | Assessed | Findings (critical, high, medium, low, info) |
 |---|---|---|---|
 | 2026-11-10 | [Pre-audit](2026-11-10-pre-audit.md) | `contracts/` and the upload worker at `27311af` | 0, 0, 0, 1, 0; and 3 leads |
 | 2026-11-09 | [Contracts pre-audit](2026-11-09-contracts-pre-audit.md) | `contracts/` at `d3ce864` (v4) | 0, 0, 1, 1, 0 |
 | 2026-11-09 | [Pre-audit](2026-11-09-pre-audit.md) | The whole repository at `5c474a7` | 0, 0, 2, 4, 0; and 6 leads |
-| 2026-09-28 | [Pre-audit](2026-09-28-pre-audit.md) | `tansu` 2.1.0, `tansu-executor` at `f48aca4` | 0, 0, 2, 11, 12 |
-| 2026-09-26 | [Pre-audit](2026-09-26-pre-audit.md) | `tansu` 2.1.0, `registry-tansu-manager` at `bf6cf54` | 1, 4, 11, 21, 10; fixed in `f490db1` to `f8985ff` |
-| 2026-07-20 | [Pre-audit](2026-07-20-pre-audit.md) | `tansu` 2.0.2, `scf-membership` 1.0.0 at `68ae3ec` | 0, 0, 2, 6, 5 |
-| 2026-05-15 | [Pre-audit](2026-05-15-pre-audit.md) | `contracts/tansu` 2.0.0 (the first Soroban security assessment) | 0, 0, 1, 3, 3 |
+| 2026-09-28 | [Pre-audit](2026-09-28-pre-audit.md) | `Econ-build-tansu` 2.1.0, `tansu-executor` at `f48aca4` | 0, 0, 2, 11, 12 |
+| 2026-09-26 | [Pre-audit](2026-09-26-pre-audit.md) | `Econ-build-tansu` 2.1.0, `registry-tansu-manager` at `bf6cf54` | 1, 4, 11, 21, 10; fixed in `f490db1` to `f8985ff` |
+| 2026-07-20 | [Pre-audit](2026-07-20-pre-audit.md) | `Econ-build-tansu` 2.0.2, `scf-membership` 1.0.0 at `68ae3ec` | 0, 0, 2, 6, 5 |
+| 2026-05-15 | [Pre-audit](2026-05-15-pre-audit.md) | `Econ-build/Econ-build-tansu` 2.0.0 (the first Soroban security assessment) | 0, 0, 1, 3, 3 |

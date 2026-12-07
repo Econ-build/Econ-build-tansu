@@ -1,11 +1,11 @@
-use crate::{MembershipTrait, Tansu, TansuArgs, TansuClient, TansuTrait, errors, events, types};
+use crate::{MembershipTrait, Econ-build-tansu, TansuArgs, TansuClient, TansuTrait, errors, events, types};
 use soroban_sdk::{
     Address, Bytes, BytesN, Env, IntoVal, InvokeError, String, Symbol, Vec, contractimpl,
     panic_with_error, vec,
 };
 
 #[contractimpl]
-impl MembershipTrait for Tansu {
+impl MembershipTrait for Econ-build-tansu {
     /// Add a new member to the system with metadata.
     ///
     /// Optionally binds a Git identity. When provided, the identity is verified
@@ -32,7 +32,7 @@ impl MembershipTrait for Tansu {
         git_pubkey: Option<BytesN<32>>,
         git_sig: Option<BytesN<64>>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         member_address.require_auth();
 
@@ -88,7 +88,7 @@ impl MembershipTrait for Tansu {
         git_pubkey: Option<BytesN<32>>,
         git_sig: Option<BytesN<64>>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         member_address.require_auth();
 
@@ -167,7 +167,7 @@ impl MembershipTrait for Tansu {
         member: Address,
         badges: Vec<types::Badge>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         // Any maintainer can add a project to a member's record, so the
         // member can take one out: its record would otherwise fill up.
@@ -237,7 +237,7 @@ impl MembershipTrait for Tansu {
         // For a project, go over all badges and add the specific member if it
         // has the badge
         let badges_key_ = types::ProjectKey::Badges(key.clone());
-        let mut badges_ = <Tansu as MembershipTrait>::get_badges(env.clone(), key.clone());
+        let mut badges_ = <Econ-build-tansu as MembershipTrait>::get_badges(env.clone(), key.clone());
 
         for badge_kind in [
             types::Badge::Developer,
@@ -383,7 +383,7 @@ impl MembershipTrait for Tansu {
         project_key: Bytes,
         nqg_contract: Option<types::ContractRef>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
         let key = types::ProjectKey::Nqg(project_key.clone());
@@ -431,7 +431,7 @@ impl MembershipTrait for Tansu {
 /// * If the signature does not verify
 const SSHSIG_PREFIX: [u8; 33] = [
     b'S', b'S', b'H', b'S', b'I', b'G', // magic
-    0, 0, 0, 5, // len("tansu")
+    0, 0, 0, 5, // len("Econ-build-tansu")
     b't', b'a', b'n', b's', b'u', // namespace
     0, 0, 0, 0, // reserved
     0, 0, 0, 6, // len("sha256")

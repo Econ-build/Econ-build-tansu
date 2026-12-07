@@ -154,7 +154,7 @@ fn scf_voting() {
 
     // Stellarpg project for SCF voting
     let name = String::from_str(&setup.env, "stellarpg");
-    let url = String::from_str(&setup.env, "github.com/tansu");
+    let url = String::from_str(&setup.env, "Econ-build/Econ-build-tansu");
     let ipfs = String::from_str(&setup.env, "2ef4f49fdd8fa9dc463f1f06a094c26b88710990");
     let maintainers = vec![&setup.env, setup.grogu.clone(), setup.mando.clone()];
     let id = setup.contract.register(
@@ -3014,7 +3014,7 @@ fn early_quorum_follows_live_maintainers_and_ballots() {
         &setup.grogu,
         &id,
         &vec![&setup.env, setup.grogu.clone(), kuiil],
-        &String::from_str(&setup.env, "github.com/tansu"),
+        &String::from_str(&setup.env, "Econ-build/Econ-build-tansu"),
         &String::from_str(&setup.env, "2ef4f49fdd8fa9dc463f1f06a094c26b88710990"),
         &None,
         &None,

@@ -11,7 +11,7 @@ const chromiumExecutablePath = [
 
 /**
  * The tests walk through the production build, served from dist/, against
- * the local network `make e2e` starts, with this branch's Tansu contract:
+ * the local network `make e2e` starts, with this branch's Econ-build-tansu contract:
  * Soroban RPC, Horizon and friendbot are its own, the upload worker and the
  * IPFS gateway a stub (tests/helpers/ipfs.ts); git hosts are real. The
  * GHOSTSIG wallet signs with friendbot-funded test accounts (tests/helpers).

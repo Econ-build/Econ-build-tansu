@@ -1,5 +1,5 @@
-- id: tansu
-  name: Send hash to Tansu contract before push
+- id: Econ-build-tansu
+  name: Send hash to Econ-build-tansu contract before push
   language: python
   additional_dependencies:
     - soroban

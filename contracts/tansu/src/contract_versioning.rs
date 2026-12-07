@@ -3,7 +3,7 @@
 use soroban_sdk::{Address, Bytes, Env, String, Vec, contractimpl, panic_with_error, token};
 
 use crate::{
-    MembershipTrait, Tansu, TansuArgs, TansuClient, TansuTrait, VersioningTrait, errors, events,
+    MembershipTrait, Econ-build-tansu, TansuArgs, TansuClient, TansuTrait, VersioningTrait, errors, events,
     types::{self, DEFAULT_FINALITY_THRESHOLD_PERCENT},
 };
 
@@ -41,7 +41,7 @@ fn is_valid_commit_hash(hash: &String) -> bool {
 }
 
 #[contractimpl]
-impl VersioningTrait for Tansu {
+impl VersioningTrait for Econ-build-tansu {
     /// Register a new project.
     ///
     /// Creates a new project entry with maintainers, URL, and metadata.
@@ -53,7 +53,7 @@ impl VersioningTrait for Tansu {
     /// * `name` - The project name, 4 to 30 letters and digits
     /// * `maintainers` - List of maintainer addresses for the project
     /// * `url` - The project's Git repository URL
-    /// * `ipfs` - CID of the tansu.toml file with associated metadata
+    /// * `ipfs` - CID of the Econ-build-tansu.toml file with associated metadata
     /// * `min_voting_period` - Optional minimum voting period override, in seconds
     /// * `execute_delay` - Optional DAO execute timelock override, in seconds
     /// * `attestation_threshold` - Optional finality threshold percent; when
@@ -83,7 +83,7 @@ impl VersioningTrait for Tansu {
         execute_delay: Option<u64>,
         attestation_threshold: Option<u32>,
     ) -> Bytes {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         // None -> global defaults (MIN_VOTING_PERIOD / TIMELOCK_DELAY). execute_delay
         // only governs DAO execute(); the admin upgrade timelock is separate.
@@ -225,7 +225,7 @@ impl VersioningTrait for Tansu {
     /// * `key` - The project key identifier
     /// * `maintainers` - New list of maintainer addresses
     /// * `url` - New Git repository URL
-    /// * `ipfs` - New CID of the tansu.toml file with metadata
+    /// * `ipfs` - New CID of the Econ-build-tansu.toml file with metadata
     /// * `min_voting_period` - Optional new minimum voting period, in seconds
     /// * `execute_delay` - Optional new DAO execute timelock, in seconds
     /// * `attestation_threshold` - Optional new finality threshold percent;
@@ -248,7 +248,7 @@ impl VersioningTrait for Tansu {
         execute_delay: Option<u64>,
         attestation_threshold: Option<u32>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         let key_ = types::ProjectKey::Key(key.clone());
 
@@ -335,7 +335,7 @@ impl VersioningTrait for Tansu {
     /// * If the maintainer is not authorized
     /// * If the hash is not a valid SHA-1 (40 hex) or SHA-256 (64 hex) object name
     fn commit(env: Env, maintainer: Address, project_key: Bytes, hash: String) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
@@ -414,7 +414,7 @@ impl VersioningTrait for Tansu {
         kind: types::EvidenceKind,
         cid: String,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
@@ -575,7 +575,7 @@ impl VersioningTrait for Tansu {
         project_key: Bytes,
         sub_projects: Vec<Bytes>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
         let project = crate::auth_maintainers(&env, &maintainer, &project_key);
 
         if sub_projects.len() > 10 {
@@ -630,7 +630,7 @@ impl VersioningTrait for Tansu {
         project_key: Bytes,
         attestation_threshold: Option<u32>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
@@ -768,7 +768,7 @@ impl VersioningTrait for Tansu {
         target: types::AttestationTarget,
         note: Option<String>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         let project = crate::auth_maintainers(&env, &attester, &project_key);
 
@@ -779,7 +779,7 @@ impl VersioningTrait for Tansu {
             panic_with_error!(&env, &errors::ContractErrors::InvalidAttestation);
         }
 
-        let weight = <Tansu as MembershipTrait>::get_max_weight(
+        let weight = <Econ-build-tansu as MembershipTrait>::get_max_weight(
             env.clone(),
             project_key.clone(),
             attester.clone(),
@@ -873,7 +873,7 @@ impl VersioningTrait for Tansu {
         commit_hash: String,
         target: types::AttestationTarget,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         attester.require_auth();
 
@@ -1020,7 +1020,7 @@ fn mark_finalized(
         return;
     }
 
-    let status = <Tansu as VersioningTrait>::get_attestation_finality(
+    let status = <Econ-build-tansu as VersioningTrait>::get_attestation_finality(
         env.clone(),
         project_key.clone(),
         commit_hash.clone(),
@@ -1070,7 +1070,7 @@ fn set_attestation_threshold(
     }
 
     let current =
-        <Tansu as VersioningTrait>::get_attestation_threshold(env.clone(), project_key.clone());
+        <Econ-build-tansu as VersioningTrait>::get_attestation_threshold(env.clone(), project_key.clone());
     let storage = env.storage().persistent();
     let pending_key = types::ProjectKey::PendingAttestationThreshold(project_key.clone());
 

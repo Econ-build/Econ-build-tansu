@@ -21,18 +21,18 @@ pub enum Error {
     MultipleOutcomes = 2,
 }
 
-// Proposal/status types and the client are derived from the real Tansu
+// Proposal/status types and the client are derived from the real Econ-build-tansu
 // contract's wasm spec, built by `make contract_build` in this workspace.
-mod tansu {
-    soroban_sdk::contractimport!(file = "../../target/wasm32v1-none/release/tansu.wasm");
+mod Econ-build-tansu {
+    soroban_sdk::contractimport!(file = "../../target/wasm32v1-none/release/Econ-build-tansu.wasm");
 }
 
 #[contracttype]
 #[derive(Clone)]
 pub enum DataKey {
-    /// Tansu DAO contract whose proposals this manager drives.
-    Tansu,
-    /// Tansu workspace key this manager represents. All Tansu lookups are
+    /// Econ-build-tansu DAO contract whose proposals this manager drives.
+    Econ-build-tansu,
+    /// Econ-build-tansu workspace key this manager represents. All Econ-build-tansu lookups are
     /// keyed by this — a wrong-project caller can't piggyback.
     ProjectKey,
     /// Registry this manager is the manager of. Recorded for inspection;
@@ -46,16 +46,16 @@ pub struct RegistryTansuManager;
 
 #[contractimpl]
 impl RegistryTansuManager {
-    pub fn __constructor(env: &Env, tansu: &Address, project_key: &Bytes, registry: &Address) {
-        env.storage().instance().set(&DataKey::Tansu, tansu);
+    pub fn __constructor(env: &Env, Econ-build-tansu: &Address, project_key: &Bytes, registry: &Address) {
+        env.storage().instance().set(&DataKey::Econ-build-tansu, Econ-build-tansu);
         env.storage()
             .instance()
             .set(&DataKey::ProjectKey, project_key);
         env.storage().instance().set(&DataKey::Registry, registry);
     }
 
-    pub fn tansu(env: &Env) -> Address {
-        env.storage().instance().get(&DataKey::Tansu).unwrap()
+    pub fn Econ-build-tansu(env: &Env) -> Address {
+        env.storage().instance().get(&DataKey::Econ-build-tansu).unwrap()
     }
 
     pub fn project_key(env: &Env) -> Bytes {
@@ -66,11 +66,11 @@ impl RegistryTansuManager {
         env.storage().instance().get(&DataKey::Registry).unwrap()
     }
 
-    /// Drive a Tansu proposal through to outcome execution in one transaction.
+    /// Drive a Econ-build-tansu proposal through to outcome execution in one transaction.
     ///
     /// Flow:
     ///
-    /// 1. Read the proposal from this manager's configured Tansu under this
+    /// 1. Read the proposal from this manager's configured Econ-build-tansu under this
     ///    manager's configured `project_key`. Wrong-project callers can't
     ///    construct a working invocation — `get_proposal` is keyed by
     ///    `(project_key, proposal_id)` Tansu-side, so any mismatched proposal
@@ -81,27 +81,27 @@ impl RegistryTansuManager {
     ///    sub-call via `env.authorize_as_current_contract(...)`. Nothing
     ///    else gets authorized. The auth entry is scoped to one specific
     ///    `(contract, fn, args)` triple.
-    /// 4. Call `Tansu.execute(maintainer, project_key, proposal_id, _, _)`.
-    ///    Tansu tallies the votes, sets the proposal to its terminal status,
+    /// 4. Call `Econ-build-tansu.execute(maintainer, project_key, proposal_id, _, _)`.
+    ///    Econ-build-tansu tallies the votes, sets the proposal to its terminal status,
     ///    and (on `Approved`) auto-invokes the outcome. When that outcome
     ///    reaches `manager.require_auth()`, the host matches it against the
     ///    pre-authorization from step 3 and lets the call run.
     ///
-    /// For this to work the manager must be the Tansu project's maintainer
-    /// (set up at deploy time via `Tansu::register(..., maintainers=[manager])`
+    /// For this to work the manager must be the Econ-build-tansu project's maintainer
+    /// (set up at deploy time via `Econ-build-tansu::register(..., maintainers=[manager])`
     /// or `update_config`). That way the manager is the direct caller of
-    /// `Tansu::execute`, so Tansu's internal `maintainer.require_auth()` is
+    /// `Econ-build-tansu::execute`, so Econ-build-tansu's internal `maintainer.require_auth()` is
     /// satisfied by contract-implicit auth — no auth entry needed for the
     /// maintainer requirement, no non-root recording issue.
     ///
-    /// Tansu's own `if proposal.status != Active` guard inside `execute`
+    /// Econ-build-tansu's own `if proposal.status != Active` guard inside `execute`
     /// prevents the same proposal being triggered twice — no separate
     /// replay guard needed here.
     pub fn trigger(env: &Env, proposal_id: u32) -> Result<(), Error> {
-        let tansu = Self::tansu(env);
+        let Econ-build-tansu = Self::Econ-build-tansu(env);
         let project_key = Self::project_key(env);
 
-        let proposal = tansu::Client::new(env, &tansu).get_proposal(&project_key, &proposal_id);
+        let proposal = Econ-build-tansu::Client::new(env, &Econ-build-tansu).get_proposal(&project_key, &proposal_id);
         let outcomes = proposal
             .outcome_contracts
             .ok_or(Error::NoOutcomeContracts)?;
@@ -122,11 +122,11 @@ impl RegistryTansuManager {
             }),
         ]);
 
-        // Tansu.execute(maintainer, project_key, proposal_id, tallies, seeds).
+        // Econ-build-tansu.execute(maintainer, project_key, proposal_id, tallies, seeds).
         // maintainer = self — must match the project's `maintainers` list in
-        // Tansu (configured at registration / update_config time).
+        // Econ-build-tansu (configured at registration / update_config time).
         let _: Val = env.invoke_contract(
-            &tansu,
+            &Econ-build-tansu,
             &Symbol::new(env, "execute"),
             vec![
                 env,

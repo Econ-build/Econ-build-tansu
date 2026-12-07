@@ -1,7 +1,7 @@
 #![allow(clippy::too_many_arguments)]
 
 use crate::{
-    DaoTrait, MembershipTrait, Tansu, TansuArgs, TansuClient, TansuTrait, VersioningTrait, errors,
+    DaoTrait, MembershipTrait, Econ-build-tansu, TansuArgs, TansuClient, TansuTrait, VersioningTrait, errors,
     events, types,
 };
 use soroban_sdk::crypto::bls12_381::{Bls12381Fr, Bls12381G1Affine};
@@ -30,7 +30,7 @@ const BALLOT_GRACE: u64 = 14 * 24 * 3600; // 14 days in seconds
 const LEDGER_SECONDS: u64 = 5;
 
 #[contractimpl]
-impl DaoTrait for Tansu {
+impl DaoTrait for Econ-build-tansu {
     /// Setup anonymous voting for a project.
     ///
     /// Configures BLS12-381 cryptographic primitives for anonymous voting.
@@ -49,7 +49,7 @@ impl DaoTrait for Tansu {
         project_key: Bytes,
         public_key: String,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
         // generators
@@ -193,7 +193,7 @@ impl DaoTrait for Tansu {
         token_contract: Option<Address>,
         outcome_contracts: Option<Vec<types::OutcomeContract>>,
     ) -> u32 {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         promote_pending_governance(&env, &project_key);
 
@@ -448,7 +448,7 @@ impl DaoTrait for Tansu {
         proposal_id: u32,
         voter: Address,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
         let proposal = load_proposal(&env, &project_key, proposal_id);
@@ -569,11 +569,11 @@ impl DaoTrait for Tansu {
     /// * If the maintainer is not authorized
     fn revoke_proposal(env: Env, maintainer: Address, project_key: Bytes, proposal_id: u32) {
         // an admin can revoke while the contract is paused
-        let admins_config = Tansu::get_admins_config(env.clone());
+        let admins_config = Econ-build-tansu::get_admins_config(env.clone());
         if admins_config.admins.contains(maintainer.clone()) {
             maintainer.require_auth();
         } else {
-            Tansu::require_not_paused(env.clone());
+            Econ-build-tansu::require_not_paused(env.clone());
             crate::auth_maintainers(&env, &maintainer, &project_key);
         }
 
@@ -644,7 +644,7 @@ impl DaoTrait for Tansu {
     /// * If the proposal is not active
     /// * If the reason is not an IPFS content identifier of 32 to 64 characters
     fn veto(env: Env, maintainer: Address, project_key: Bytes, proposal_id: u32, reason: String) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
         let mut proposal = load_proposal(&env, &project_key, proposal_id);
@@ -719,7 +719,7 @@ impl DaoTrait for Tansu {
         vote: types::Vote,
         ipfs: Option<String>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
 
         voter.require_auth();
 
@@ -826,7 +826,7 @@ impl DaoTrait for Tansu {
                 }
             }
             None => {
-                let voter_max_weight = <Tansu as MembershipTrait>::get_max_weight(
+                let voter_max_weight = <Econ-build-tansu as MembershipTrait>::get_max_weight(
                     env.clone(),
                     project_key.clone(),
                     vote_address.clone(),
@@ -920,7 +920,7 @@ impl DaoTrait for Tansu {
         tallies: Option<Vec<u128>>,
         seeds: Option<Vec<U256>>,
     ) -> types::ProposalStatus {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
         let mut proposal = load_proposal(&env, &project_key, proposal_id);
@@ -938,7 +938,7 @@ impl DaoTrait for Tansu {
             // Early: the attestation threshold of the current maintainers
             // has a ballot on the proposal.
             let maintainers =
-                <Tansu as VersioningTrait>::get_project(env.clone(), project_key.clone())
+                <Econ-build-tansu as VersioningTrait>::get_project(env.clone(), project_key.clone())
                     .maintainers;
             let voted = maintainers
                 .iter()
@@ -950,7 +950,7 @@ impl DaoTrait for Tansu {
                     ))
                 })
                 .count() as u32;
-            let threshold = <Tansu as VersioningTrait>::get_attestation_threshold(
+            let threshold = <Econ-build-tansu as VersioningTrait>::get_attestation_threshold(
                 env.clone(),
                 project_key.clone(),
             );
@@ -1028,8 +1028,8 @@ impl DaoTrait for Tansu {
             };
 
             if let Some(contract) = outcome_contracts.get(outcome_index) {
-                // The executor makes the call, so the target never sees Tansu
-                // as its caller and cannot use Tansu's authority.
+                // The executor makes the call, so the target never sees Econ-build-tansu
+                // as its caller and cannot use Econ-build-tansu's authority.
                 let r = env.try_invoke_contract::<Val, InvokeError>(
                     &env.storage()
                         .instance()
@@ -1290,7 +1290,7 @@ impl DaoTrait for Tansu {
         proposal_id: u32,
         addresses: Vec<Address>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
         let proposal = load_proposal(&env, &project_key, proposal_id);
@@ -1341,7 +1341,7 @@ impl DaoTrait for Tansu {
         proposal_id: u32,
         addresses: Vec<Address>,
     ) {
-        Tansu::require_not_paused(env.clone());
+        Econ-build-tansu::require_not_paused(env.clone());
         crate::auth_maintainers(&env, &maintainer, &project_key);
 
         let proposal = load_proposal(&env, &project_key, proposal_id);
@@ -1592,7 +1592,7 @@ fn commitment_checks_from_tallies_and_seeds(
     tallies: &Vec<u128>,
     seeds: &Vec<U256>,
 ) -> Vec<Bls12381G1Affine> {
-    let vote_config = Tansu::get_anonymous_voting_config(env.clone(), project_key.clone());
+    let vote_config = Econ-build-tansu::get_anonymous_voting_config(env.clone(), project_key.clone());
     let bls12_381 = env.crypto().bls12_381();
     let seed_generator_point = Bls12381G1Affine::from_bytes(vote_config.seed_generator_point);
     let vote_generator_point = Bls12381G1Affine::from_bytes(vote_config.vote_generator_point);

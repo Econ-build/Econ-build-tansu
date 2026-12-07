@@ -1,12 +1,12 @@
-use crate::{Tansu, TansuArgs, TansuClient, TansuTrait, events, types};
+use crate::{Econ-build-tansu, TansuArgs, TansuClient, TansuTrait, events, types};
 use soroban_sdk::{
     Address, BytesN, ContractExecutable, Env, Executable, String, contractimpl, panic_with_error,
     vec,
 };
 
 #[contractimpl]
-impl TansuTrait for Tansu {
-    /// Initialize the Tansu contract with admin configuration.
+impl TansuTrait for Econ-build-tansu {
+    /// Initialize the Econ-build-tansu contract with admin configuration.
     ///
     /// # Arguments
     /// * `env` - The environment object
@@ -339,7 +339,7 @@ impl TansuTrait for Tansu {
 /// Authenticate that the caller is an admin, panic if not
 pub fn auth_admin(env: &Env, admin: &Address) -> types::AdminsConfig {
     admin.require_auth();
-    let admins_config = Tansu::get_admins_config(env.clone());
+    let admins_config = Econ-build-tansu::get_admins_config(env.clone());
     if !admins_config.admins.contains(admin) {
         panic_with_error!(&env, &crate::errors::ContractErrors::UnauthorizedSigner);
     }

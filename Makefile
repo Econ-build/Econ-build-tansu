@@ -29,7 +29,7 @@ endif
 endif
 
 ifndef wasm
-	override wasm = target/wasm32v1-none/release/tansu.wasm
+	override wasm = target/wasm32v1-none/release/Econ-build-tansu.wasm
 endif
 
 # The Stellar CLI image the contracts are released in, pinned by digest: stellar-cli
@@ -60,7 +60,7 @@ endif
 # The address is derived from the admin and this salt. A deployment that is
 # not an upgrade needs a new one: `make contract_deploy salt=tansu-v3`.
 ifndef salt
-   override salt = tansu
+   override salt = Econ-build-tansu
 endif
 
 override tansu_id = $(shell cat deployments/tansu-$(network))
@@ -126,8 +126,8 @@ clean:
 
 # --------- CONTRACT BUILD/TEST/DEPLOY --------- #
 
-contract_build:  ## Build the contracts; Tansu first, as registry-tansu-manager imports its WASM
-	stellar contract build --optimize --package tansu
+contract_build:  ## Build the contracts; Econ-build-tansu first, as registry-tansu-manager imports its WASM
+	stellar contract build --optimize --package Econ-build-tansu
 	stellar contract build --optimize
 	@ls -l target/wasm32v1-none/release/*.wasm
 
@@ -148,7 +148,7 @@ e2e: e2e_network  ## Run the dApp's e2e journeys on a new local network with thi
 # The network has the Testnet passphrase: the GHOSTSIG wallet of the journeys
 # knows no other test network.
 e2e_network: target/stellar-registry.wasm  ## Start a new local network and deploy this branch's contracts on it
-	stellar contract build --optimize --package tansu
+	stellar contract build --optimize --package Econ-build-tansu
 	stellar contract build --optimize --package tansu-executor
 	-$(container_cli) rm -f tansu-e2e
 	$(container_cli) run --detach --name tansu-e2e \
@@ -168,9 +168,9 @@ contract_bindings: contract_build  ## Create bindings
 	stellar contract bindings typescript \
 		--network $(network) \
 		--wasm $(wasm) \
-		--output-dir dapp/packages/tansu \
+		--output-dir dapp/Econ-build/Econ-build-tansu \
 		--overwrite && \
-	cd dapp/packages/tansu && \
+	cd dapp/Econ-build/Econ-build-tansu && \
 	bun install --latest && \
 	bun update --latest && \
 	bun run build && \
@@ -261,10 +261,10 @@ contract_finalize_upgrade:  ## Execute the approved upgrade proposal, then show 
 	stellar contract fetch --id $(tansu_id) --network $(network) | shasum -a 256
 	$(MAKE) contract_version
 
-# The instance and the code of Tansu and of its executor, each to the maximum of 3,110,400
+# The instance and the code of Econ-build-tansu and of its executor, each to the maximum of 3,110,400
 # ledgers (about 180 days). The code is the one on-chain now. "Rent on mainnet" in
 # docs/operations.md has what it costs.
-contract_extend:  ## Extend the TTL of the instance and the code of Tansu and of its executor to the maximum
+contract_extend:  ## Extend the TTL of the instance and the code of Econ-build-tansu and of its executor to the maximum
 	for id in $(tansu_id) $(executor_id); do \
 		stellar contract extend --id $$id --network $(network) --source-account $(admin) --ledgers-to-extend 3110400 && \
 		stellar contract extend --wasm-hash $$(stellar contract fetch --id $$id --network $(network) | shasum -a 256 | cut -d' ' -f1) \
@@ -338,7 +338,7 @@ deps_update:  ## Update Cargo and Bun dependencies to their latest releases, in 
 radicle_push:
 	git push rad main
 
-# What CI checks once a Tansu WASM is in target/wasm32v1-none/release: the tests (the
+# What CI checks once a Econ-build-tansu WASM is in target/wasm32v1-none/release: the tests (the
 # upgrade test installs that WASM and the registry manager's tests run it; the others run
 # the same source natively), clippy, the format, and Trivy.
 ci_checks = cargo test && cargo clippy --all-targets --all-features -- -Dwarnings && cargo fmt --check && \
@@ -357,14 +357,14 @@ radicle_e2e:  ## Run the dApp's e2e journeys on a local network, as a Radicle jo
 
 # The candidate of a release, before any tag exists. main goes to Radicle, then one Radicle
 # job of HEAD builds both contracts in the pinned image into release/<tag>/ and checks that
-# build: its Tansu WASM replaces the local one for the tests, and Trivy also reads its SBOM.
+# build: its Econ-build-tansu WASM replaces the local one for the tests, and Trivy also reads its SBOM.
 # The job's log holds the build and the hashes of what was checked. To build again, move
 # release/<tag>/ away. The build runs in engine= with build_flags= (see their defaults).
 radicle_release_candidate:  ## Build tag=<vX.Y.Z> from HEAD in the pinned image and check that build, as a Radicle job; nothing is tagged
 	git push rad main
 	RADICLE_CI_CMD="STELLAR_CONTAINER_ENGINE='$(engine)' RELEASE_BUILD_FLAGS='$(build_flags)' STELLAR_IMAGE='$(image)' \
-		RELEASE_PACKAGES='tansu tansu-executor' RELEASE_HOME_DOMAIN=tansu.dev .radicle/release.sh build '$(tag)' && \
-		mkdir -p target/wasm32v1-none/release && cp release/$(tag)/tansu_v*.wasm target/wasm32v1-none/release/tansu.wasm && \
+		RELEASE_PACKAGES='Econ-build-tansu tansu-executor' RELEASE_HOME_DOMAIN=Econ-build-tansu.dev .radicle/release.sh build '$(tag)' && \
+		mkdir -p target/wasm32v1-none/release && cp release/$(tag)/tansu_v*.wasm target/wasm32v1-none/release/Econ-build-tansu.wasm && \
 		$(ci_checks) && \
 		trivy sbom --exit-code 1 --ignore-unfixed --severity CRITICAL,HIGH release/$(tag)/sbom.spdx.json" .radicle/ci.sh
 
@@ -386,7 +386,7 @@ radicle_register:  ## Publish the release WASM wasm=<path> of tag=<vX.Y.Z> on th
 
 # --------- Setup --------- #
 
-contract_set_executor:  ## Point Tansu at the executor in deployments/tansu-executor-<network>
+contract_set_executor:  ## Point Econ-build-tansu at the executor in deployments/tansu-executor-<network>
 	stellar contract invoke \
     	--source-account $(admin) \
     	--network $(network) \
@@ -448,7 +448,7 @@ contract_register:
     	-- \
     	register \
     	--maintainer $(admin) \
-    	--name tansu \
+    	--name Econ-build-tansu \
     	--maintainers '["$(shell stellar keys address $(admin))", "$(shell stellar keys address $(maintainer2))"]' \
     	--url https://radicle.network/nodes/radicle.consulting-manao.com/rad%3AzssaAF91kxuquZmZCV2SiK2FNX6s \
     	--ipfs bafybeicnbbhyc4vhbuokk57lrmg4hkbvkmtcp6p3ubaptbus6kl2idthki
@@ -521,14 +521,14 @@ contract_get_evidence:  ## Read the stored evidence history for a commit and kin
 
 # --------- Release --------- #
 
-# The Tansu project on the network, whose releases are declared on-chain.
+# The Econ-build-tansu project on the network, whose releases are declared on-chain.
 override tansu_key = 37ae83c06fde1043724743335ac2f3919307892ee6307cce8c0c63eaa549e156
 
 # The commit of tag=<vX.Y.Z> becomes the latest commit of the project, and the
 # provenance and the SBOM in release/<tag>/ become evidence of it. The maintainer of the project
 # signs, as admin=<identity or address>; one without a local key adds
 # sign=--sign-with-lab. Needs an unpaused contract.
-contract_declare_release:  ## Declare release tag=<vX.Y.Z> on the Tansu project: its commit, and its provenance and SBOM as evidence
+contract_declare_release:  ## Declare release tag=<vX.Y.Z> on the Econ-build-tansu project: its commit, and its provenance and SBOM as evidence
 	.radicle/release.sh verify "$(tag)"
 	stellar contract invoke \
 	--source-account $(admin) \
